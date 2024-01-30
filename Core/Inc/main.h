@@ -94,8 +94,13 @@ void Error_Handler(void);
 
 /* USER CODE BEGIN Private defines */
 
+extern uint8_t		NewCTRLByte;
+extern uint8_t 		ControlByte;
+
 void InitMotemaSens(void);
 void MainLoop(void);
+void SendFirmVOnUSB(void);
+void CheckCTRLByte(void);
 
 /* USER CODE END Private defines */
 
