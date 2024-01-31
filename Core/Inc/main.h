@@ -65,6 +65,7 @@ void Error_Handler(void);
 #define SW_GPIO_Port GPIOC
 #define DRDY_Pin GPIO_PIN_0
 #define DRDY_GPIO_Port GPIOC
+#define DRDY_EXTI_IRQn EXTI0_IRQn
 #define POW_AN_Pin GPIO_PIN_1
 #define POW_AN_GPIO_Port GPIOC
 #define CS_ADS_Pin GPIO_PIN_2
@@ -94,8 +95,40 @@ void Error_Handler(void);
 
 /* USER CODE BEGIN Private defines */
 
+#define	BUFF_SIZE		99000
+#define MAX_CH			8
+
+#define LED1_ON 	HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, 1)
+#define LED1_OFF 	HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, 0)
+
+#define LED2_ON 	HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, 1)
+#define LED2_OFF 	HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, 0)
+
+#define LED3_ON 	HAL_GPIO_WritePin(LED3_GPIO_Port, LED3_Pin, 1)
+#define LED3_OFF 	HAL_GPIO_WritePin(LED3_GPIO_Port, LED3_Pin, 0)
+
+#define AN_POW_ON	HAL_GPIO_WritePin(POW_AN_GPIO_Port, POW_AN_Pin, 1)
+#define AN_POW_OFF	HAL_GPIO_WritePin(POW_AN_GPIO_Port, POW_AN_Pin, 0)
+
+#define SET_CS 		HAL_GPIO_WritePin(CS_ADS_GPIO_Port, CS_ADS_Pin, 1)
+#define RES_CS 		HAL_GPIO_WritePin(CS_ADS_GPIO_Port, CS_ADS_Pin, 0)
+
+extern uint8_t		Buff[BUFF_SIZE];
+extern uint32_t	WrPtr;              	// Writing buffer pointer
+extern uint32_t	WrPtr1;
+extern uint32_t	WrPtr2;
+extern uint8_t	*RdPtr;					// Reading buffer pointer
+extern uint32_t	Byte2Send;
+extern uint32_t	OneSampleBlock;			// Number of bytes per each sample
+extern uint32_t	RealBuffSize;
+extern uint32_t	BuffFullCounter;
+extern uint8_t		TransferInProg;
+extern volatile uint32_t Milliseconds;
+extern uint32_t		SampleCounter;
 extern uint8_t		NewCTRLByte;
 extern uint8_t 		ControlByte;
+extern uint8_t		DebugMode;
+extern int32_t		ExpAverage[MAX_CH];
 
 void InitMotemaSens(void);
 void MainLoop(void);
