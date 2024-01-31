@@ -13,6 +13,8 @@
  * v1.02	January 2024	Added the communication with the ADS1298, writing and reading from the Main buffer send data on USB
  *
  * v1.03	January 2024	Changed the settings of gain and filtering, added the firmware upgrade from USB
+ *
+ * v1.04	January 2024	Set the HPF at startup to get the first sample for each channel
  */
 
 #include "main.h"
@@ -41,7 +43,7 @@ uint8_t     SendFirmVersOnUSB;        	// Flag, indicating if a message with the
 uint8_t		ControlByte;            	// Byte received from USB
 
 
-const char      FirmVersion[]    = "\r\nMotemaSens Firmware v1.03";
+const char      FirmVersion[]    = "\r\nMotemaSens Firmware v1.04";
 
 void InitMotemaSens(void)
 {

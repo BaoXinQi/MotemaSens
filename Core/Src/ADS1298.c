@@ -334,6 +334,7 @@ void DMATransmitCpltSPI(DMA_HandleTypeDef *hdma)
 	uint16_t Ind, Chan;
 	SamplesADS1298 Samp;
 	int32_t Temp;
+	static int32_t FirstRun = 1;
 
 	// Disattiva il CS
 	SET_CS;
@@ -365,6 +366,11 @@ void DMATransmitCpltSPI(DMA_HandleTypeDef *hdma)
 			Samp.d32 = Samp.d32 / 8; //>> NUM_SHIFT_GAIN_ADS;
 		}
 
+		if(FirstRun == 1)
+		{
+			ExpAverage[Chan] = Samp.d32;
+		}
+
 		// Hi pass Filter
 		// Remove the exponential moving average
 		Temp = Samp.d32 - ExpAverage[Chan];
@@ -391,5 +397,6 @@ void DMATransmitCpltSPI(DMA_HandleTypeDef *hdma)
 		}
 	}
 
+	FirstRun = 0;
 	ReceiveComplete++;
 }
