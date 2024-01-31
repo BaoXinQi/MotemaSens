@@ -113,6 +113,9 @@ void Error_Handler(void);
 #define SET_CS 		HAL_GPIO_WritePin(CS_ADS_GPIO_Port, CS_ADS_Pin, 1)
 #define RES_CS 		HAL_GPIO_WritePin(CS_ADS_GPIO_Port, CS_ADS_Pin, 0)
 
+#define AUDIO_ON 	HAL_GPIO_WritePin(GPIO5_GPIO_Port, GPIO5_Pin, 1)
+#define AUDIO_OFF 	HAL_GPIO_WritePin(GPIO5_GPIO_Port, GPIO5_Pin, 0)
+
 extern uint8_t		Buff[BUFF_SIZE];
 extern uint32_t	WrPtr;              	// Writing buffer pointer
 extern uint32_t	WrPtr1;

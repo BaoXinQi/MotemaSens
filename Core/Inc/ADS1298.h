@@ -14,12 +14,12 @@
 
 #define     HI_RES_MODE
 
-#define		NUM_SHIFT_GAIN_ADS	3
+#define		NUM_SHIFT_GAIN_ADS	1
 
 #define		DEFAULT_GAIN_24		2		// Guadagno di default per l'ADS1298 se a 24 bit
 #define		DEFAULT_GAIN_16		8		// Guadagno di default per l'ADS1298 se a 16 bit
 
-#define		HPF_COEFF_STD		3		// Number of right shift for the exponential average in EMG mode
+#define		HPF_COEFF_STD		8		// Number of right shift for the exponential average in EMG mode
 
 
 // Definition of commands and register of the ADS1298

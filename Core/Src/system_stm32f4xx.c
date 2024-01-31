@@ -164,8 +164,21 @@ const uint8_t APBPrescTable[8]  = {0, 0, 0, 0, 1, 2, 3, 4};
   * @param  None
   * @retval None
   */
+void (*SysMemBootJump)(void);
+
 void SystemInit(void)
 {
+
+	if ( *((unsigned long *)0x2001BFF0) == 0xDEADBEEF )
+	{
+		*((unsigned long *)0x2001BFF0) =  0xCAFEFEED; // Reset our trigger
+		__set_MSP(0x20002AF8);
+													 // 0x1FFF0000 is "System Memory" start address for STM32 F1xx
+		SysMemBootJump = (void (*)(void)) (*((uint32_t *) 0x1FFF0004)); // Point the PC to the System Memory reset vector (+4)
+		SysMemBootJump();
+		while (1);
+	}
+
   /* FPU settings ------------------------------------------------------------*/
   #if (__FPU_PRESENT == 1) && (__FPU_USED == 1)
     SCB->CPACR |= ((3UL << 10*2)|(3UL << 11*2));  /* set CP10 and CP11 Full Access */

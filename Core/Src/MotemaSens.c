@@ -12,6 +12,7 @@
  *
  * v1.02	January 2024	Added the communication with the ADS1298, writing and reading from the Main buffer send data on USB
  *
+ * v1.03	January 2024	Changed the settings of gain and filtering, added the firmware upgrade from USB
  */
 
 #include "main.h"
@@ -40,11 +41,13 @@ uint8_t     SendFirmVersOnUSB;        	// Flag, indicating if a message with the
 uint8_t		ControlByte;            	// Byte received from USB
 
 
-const char      FirmVersion[]    = "\r\nMotemaSens Firmware v1.02";
+const char      FirmVersion[]    = "\r\nMotemaSens Firmware v1.03";
 
 void InitMotemaSens(void)
 {
 	LED1_ON;
+	AUDIO_ON;
+	AN_POW_ON;
 }
 
 
@@ -109,11 +112,9 @@ void CheckCTRLByte(void)
 
     	if((ControlByte & 0x01) == 1)
     	{
-    		AN_POW_ON;
     		LED2_ON;
-    		HAL_Delay(100);
     		SampleCounter = 0;
-    		Init_ADS1298(8);
+    		Init_ADS1298(2);
     		Config_ADS1298_Start(2);			// Fa partire il campionamento
     		HAL_NVIC_EnableIRQ(EXTI0_IRQn);		// e attiva interrupt
     	}
@@ -121,9 +122,7 @@ void CheckCTRLByte(void)
     	{
     		Stop_ADS1298();						// Interrompe il campionamento
     		HAL_NVIC_DisableIRQ(EXTI0_IRQn);	// e disattiva interrupt
-    		HAL_Delay(100);
     		LED2_OFF;
-    		AN_POW_OFF;
     	}
 
     }
@@ -132,7 +131,7 @@ void CheckCTRLByte(void)
         // Check if a command for firmware upgrade has been received
         if(ControlByte == 0x7F)	// Command byte for Bootloader
         {
-    		*((unsigned long *)0x20003FF4) = 0xDEADBEEF;
+    		*((unsigned long *)0x2001BFF0) = 0xDEADBEEF;
 
     		HAL_Delay(1000);
 
